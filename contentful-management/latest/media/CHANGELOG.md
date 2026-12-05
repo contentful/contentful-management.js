@@ -1,10 +1,3 @@
-## [12.21.1](https://github.com/contentful/contentful-management.js/compare/v12.21.0...v12.21.1) (2026-12-01)
-
-
-### Bug Fixes
-
-* deprecate AI Action temperature [BBEE-2963] ([#3173](https://github.com/contentful/contentful-management.js/issues/3173)) ([1f11f6e](https://github.com/contentful/contentful-management.js/commit/1f11f6e69d37234a1443c7b84bdca68d0d2e5875))
-
 <!-- shared header  START -->
 
 <p align="center">
