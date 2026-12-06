@@ -92,7 +92,7 @@
     "@vitest/browser": "^2.1.5",
     "@vitest/coverage-v8": "^2.1.5",
     "contentful-sdk-jsdoc": "^3.1.5",
-    "cz-conventional-changelog": "^4.0.0",
+    "cz-conventional-changelog": "^5.0.0",
     "eslint": "^10.0.0",
     "express": "^5.2.1",
     "husky": "^9.1.7",
