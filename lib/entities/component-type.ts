@@ -24,6 +24,7 @@ export type ComponentTypeContentProperty = DataTypeDefinition & {
   id: string
   name: string
   required: boolean
+  /** @deprecated Content property defaults are being removed. Use content bindings instead. */
   defaultValue?: unknown
 }
 
