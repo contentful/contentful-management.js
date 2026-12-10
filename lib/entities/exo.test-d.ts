@@ -36,6 +36,13 @@ describe('ExO entity props', () => {
     >()
   })
 
+  it('omits defaults from Component and Experience Template content properties', () => {
+    expectTypeOf<'defaultValue'>().not.toExtend<keyof ComponentProps['contentProperties'][number]>()
+    expectTypeOf<'defaultValue'>().not.toExtend<
+      keyof ExperienceTemplateProps['contentProperties'][number]
+    >()
+  })
+
   it('only accepts $literal-wrapped content binding parameters', () => {
     const link = {
       sys: {
