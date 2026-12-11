@@ -19,12 +19,11 @@ export type ComponentTypeQueryOptions = CursorPaginationParams &
     order?: string
   }
 
-// Content property — DataTypeDefinition extended with id, name, required, defaultValue
+// Content property — DataTypeDefinition extended with id, name, and required
 export type ComponentTypeContentProperty = DataTypeDefinition & {
   id: string
   name: string
   required: boolean
-  defaultValue?: unknown
 }
 
 // Regexp validation shape for String design properties
