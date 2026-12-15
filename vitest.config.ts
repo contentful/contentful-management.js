@@ -91,7 +91,8 @@ export default defineConfig({
             instances: [{ browser: 'chromium' }],
           },
           env: {
-            CONTENTFUL_INTEGRATION_TEST_CMA_TOKEN: process.env.CONTENTFUL_INTEGRATION_TEST_CMA_TOKEN,
+            CONTENTFUL_INTEGRATION_TEST_CMA_TOKEN:
+              process.env.CONTENTFUL_INTEGRATION_TEST_CMA_TOKEN,
             CONTENTFUL_ORGANIZATION_ID: process.env.CONTENTFUL_ORGANIZATION_ID,
           },
           maxConcurrency: 1,
