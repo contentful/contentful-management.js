@@ -1,3 +1,10 @@
+## [12.21.3](https://github.com/contentful/contentful-management.js/compare/v12.21.2...v12.21.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* send the real version in X-Contentful-User-Agent [AIS-1455] ([#3181](https://github.com/contentful/contentful-management.js/issues/3181)) ([434b6c5](https://github.com/contentful/contentful-management.js/commit/434b6c599cb254ec2f2ce71f195e40886007748d))
+
 <!-- shared header  START -->
 
 <p align="center">
