@@ -15,7 +15,10 @@ function setup(promise, mockName, params = {}) {
   }
 }
 
-describe('Rest App Action Call', { concurrent: true }, () => {
+// Several of these tests rely on real setTimeout-based retry/poll delays, which
+// becomes flaky (off-by-one poll counts) when run truly concurrently, so this
+// suite runs sequentially rather than with { concurrent: true }.
+describe('Rest App Action Call', () => {
   it('should get structured App Action Call', async () => {
     const structuredCall: any = {
       sys: { id: 'call-id', type: 'AppActionCall', status: 'processing' },

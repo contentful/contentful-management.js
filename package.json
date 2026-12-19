@@ -89,10 +89,11 @@
     "@size-limit/file": "^14.0.0",
     "@types/lodash": "^4.14.168",
     "@types/node": "^24.0.0",
-    "@vitest/browser": "^2.1.5",
-    "@vitest/coverage-v8": "^2.1.5",
+    "@vitest/browser": "^5.0.0",
+    "@vitest/browser-playwright": "^5.0.0",
+    "@vitest/coverage-v8": "^5.0.0",
     "contentful-sdk-jsdoc": "^3.1.5",
-    "cz-conventional-changelog": "^5.0.0",
+    "cz-conventional-changelog": "^6.0.0",
     "eslint": "^10.0.0",
     "express": "^5.2.1",
     "husky": "^9.1.7",
@@ -110,10 +111,21 @@
     "semantic-release": "^25.0.2",
     "size-limit": "^14.0.0",
     "type-fest": "^6.0.0",
+    "tslib": "^2.8.1",
     "typedoc": "^0.26.2",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.16.0",
-    "vitest": "^2.1.5"
+    "vitest": "^5.0.0"
+  },
+  "overrides": {
+    "minimatch": "^11.0.8",
+    "glob": "^14.0.6",
+    "tar": "^8.0.2",
+    "tuf-js": "^6.0.1",
+    "@tufjs/models": "^5.0.3",
+    "typedoc": {
+      "minimatch": "^9.0.5"
+    }
   },
   "config": {
     "commitizen": {
