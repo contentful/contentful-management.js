@@ -465,6 +465,7 @@ In addition, there may be some experimental features in the main build of this S
 
 - **AI Agents**: The Agent and Agent Run APIs (`getAgent`, `getAgents`, `getAgentRun`, `getAgentRuns`, `generateWithAgent`, `resumeAgentRun`) are experimental and subject to breaking changes without notice.
 - **Experiences**: The Experiences APIs (`componentType`, `template`, `fragment`, `experience`, `dataAssembly`, `designToken`) are experimental and subject to breaking changes without notice.
+- **Search (Closed Beta)**: The Search API (`search.query`) is available only to organizations onboarded to the Search Closed Beta. It is experimental and subject to breaking changes without notice.
 
 ## Support Policy
 
