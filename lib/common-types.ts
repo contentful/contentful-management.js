@@ -304,6 +304,7 @@ import type {
   SemanticReferenceSuggestionsProps,
 } from './entities/semantic-reference-suggestions'
 import type { GetSemanticSearchProps, SemanticSearchProps } from './entities/semantic-search'
+import type { SearchQueryProps, SearchResponseProps } from './entities/search'
 import type { ContentSemanticsSettingsProps } from './entities/semantic-settings'
 import type {
   ContentSemanticsIndexProps,
@@ -1236,6 +1237,7 @@ type MRInternal<UA extends boolean> = {
     opts: MROpts<'SemanticReferenceSuggestions', 'get', UA>,
   ): MRReturn<'SemanticReferenceSuggestions', 'get'>
   (opts: MROpts<'SemanticSearch', 'get', UA>): MRReturn<'SemanticSearch', 'get'>
+  (opts: MROpts<'Search', 'query', UA>): MRReturn<'Search', 'query'>
   (opts: MROpts<'SemanticSettings', 'get', UA>): MRReturn<'SemanticSettings', 'get'>
   (opts: MROpts<'ContentSemanticsIndex', 'get', UA>): MRReturn<'ContentSemanticsIndex', 'get'>
   (
@@ -2755,6 +2757,14 @@ export type MRActions = {
       headers?: RawAxiosRequestHeaders
       payload: GetSemanticSearchProps
       return: SemanticSearchProps
+    }
+  }
+  Search: {
+    query: {
+      params: GetOrganizationParams
+      headers?: RawAxiosRequestHeaders
+      payload: SearchQueryProps
+      return: SearchResponseProps
     }
   }
   SemanticSettings: {

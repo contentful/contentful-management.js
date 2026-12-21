@@ -58,6 +58,7 @@ import * as ResourceProvider from './resource-provider'
 import * as ResourceType from './resource-type'
 import * as Role from './role'
 import * as ScheduledAction from './scheduled-action'
+import * as Search from './search'
 import * as ContentSemanticsIndex from './content-semantics-index'
 import * as SemanticDuplicates from './semantic-duplicates'
 import * as SemanticRecommendations from './semantic-recommendations'
@@ -152,6 +153,7 @@ export default {
   ResourceType,
   Role,
   ScheduledAction,
+  Search,
   ContentSemanticsIndex,
   SemanticDuplicates,
   SemanticRecommendations,
