@@ -593,6 +593,9 @@ export const createPlainClient = (
     semanticReferenceSuggestions: {
       get: wrap(wrapParams, 'SemanticReferenceSuggestions', 'get'),
     },
+    search: {
+      query: wrap(wrapParams, 'Search', 'query'),
+    },
     semanticSearch: {
       get: wrap(wrapParams, 'SemanticSearch', 'get'),
     },
