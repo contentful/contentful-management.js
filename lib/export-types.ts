@@ -378,6 +378,21 @@ export type {
 } from './entities/semantic-reference-suggestions'
 export type { SemanticSearchProps, SemanticSearch } from './entities/semantic-search'
 export type {
+  SearchConceptCrn,
+  SearchContentTypeCrn,
+  SearchDateRangeFilter,
+  SearchEntryFilters,
+  SearchEnvironmentCrn,
+  SearchErrorId,
+  SearchFilters,
+  SearchListFilter,
+  SearchQueryProps,
+  SearchResponseProps,
+  SearchResultItemProps,
+  SearchScalarFilter,
+  SearchTagCrn,
+} from './entities/search'
+export type {
   DefinedParameters,
   FreeFormParameters,
   InstallationParameterType,

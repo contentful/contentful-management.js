@@ -30,6 +30,7 @@ export type { PlainClientDefaultParams } from './plain/plain-client'
 export { ScheduledActionStatus }
 export { AiActionScope, AiActionOutputType } from './entities/ai-action'
 export { AiActionOutputFormat } from './entities/ai-action-invocation'
+export { SEARCH_API_ALPHA_FEATURE } from './entities/search'
 export { OptionalDefaults } from './plain/wrappers/wrap'
 export type * from './export-types'
 
