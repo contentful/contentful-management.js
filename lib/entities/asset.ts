@@ -8,7 +8,6 @@ import type {
   EntityMetaSysProps,
   MetadataProps,
   MakeRequest,
-  CursorPaginatedCollectionProp,
 } from '../common-types'
 import { wrapCollection, wrapCursorPaginatedCollection } from '../common-utils'
 import * as checks from '../plain/checks'

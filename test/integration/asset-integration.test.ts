@@ -11,6 +11,7 @@ import {
   getTestOrganizationId,
 } from '../helpers'
 import type { ConceptProps, Environment, PlainClientAPI, Space } from '../../lib/export-types'
+import { TestDefaults } from '../defaults'
 
 describe('Asset API - Read', () => {
   let space: Space
@@ -168,6 +169,183 @@ describe('Asset API - Read', () => {
         limit: 2,
         pagePrev: secondPage?.pages?.prev,
         order: ['sys.createdAt'],
+      })
+
+      expect(result.items).toHaveLength(2)
+
+      firstPage.items.forEach((item, index) => {
+        expect(item.sys.id).equal(result.items[index].sys.id)
+      })
+    })
+  })
+})
+
+describe('Plain Client - Read', () => {
+  let plainClient: PlainClientAPI
+
+  beforeAll(async () => {
+    plainClient = initPlainClient({ spaceId: TestDefaults.spaceId })
+  })
+
+  describe('#getManyWithCursor', () => {
+    test('should return a cursor paginated asset collection when no query is provided', async () => {
+      const response = await plainClient.asset.getManyWithCursor({ environmentId: 'master' })
+
+      expect(response.items).not.toHaveLength(0)
+      expect(response.pages).toBeDefined()
+      expect((response as { total?: number }).total).toBeUndefined()
+
+      response.items.forEach((item) => {
+        expect(item.sys.type).toEqual('Asset')
+        expect(item.fields).toBeDefined()
+      })
+    })
+
+    test('returns [limit] number of items', async () => {
+      const response = await plainClient.asset.getManyWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 3,
+        },
+      })
+
+      expect(response.items).toHaveLength(3)
+      expect(response.pages).toBeDefined()
+      expect((response as { total?: number }).total).toBeUndefined()
+
+      response.items.forEach((item) => {
+        expect(item.sys.type).toEqual('Asset')
+        expect(item.fields).toBeDefined()
+      })
+    })
+
+    test('supports forward pagination', async () => {
+      const firstPage = await plainClient.asset.getManyWithCursor({
+        environmentId: 'master',
+        query: { limit: 2 },
+      })
+      const secondPage = await plainClient.asset.getManyWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          pageNext: firstPage?.pages?.next,
+        },
+      })
+
+      expect(secondPage.items).toHaveLength(2)
+      expect(firstPage.items[0].sys.id).not.toEqual(secondPage.items[0].sys.id)
+    })
+
+    test('should support backward pagination', async () => {
+      const firstPage = await plainClient.asset.getManyWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          order: ['sys.createdAt'],
+        },
+      })
+      const secondPage = await plainClient.asset.getManyWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          order: ['sys.createdAt'],
+          pageNext: firstPage?.pages?.next,
+        },
+      })
+
+      const result = await plainClient.asset.getManyWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          order: ['sys.createdAt'],
+          pagePrev: secondPage?.pages?.prev,
+        },
+      })
+
+      expect(result.items).toHaveLength(2)
+
+      firstPage.items.forEach((item, index) => {
+        expect(item.sys.id).equal(result.items[index].sys.id)
+      })
+    })
+  })
+
+  describe('#getPublishedWithCursor', () => {
+    test('should return a cursor paginated published asset collection when no query is provided', async () => {
+      const response = await plainClient.asset.getPublishedWithCursor({ environmentId: 'master' })
+
+      expect(response.items).not.toHaveLength(0)
+      expect(response.pages).toBeDefined()
+      expect((response as { total?: number }).total).toBeUndefined()
+
+      response.items.forEach((item) => {
+        expect(item.sys.type).toEqual('Asset')
+        expect(item.fields).toBeDefined()
+        expect(item.sys.firstPublishedAt).to.not.be.undefined
+        expect(item.sys.publishedVersion).to.not.be.undefined
+        expect(item.sys.publishedAt).to.not.be.undefined
+      })
+    })
+
+    test('returns [limit] number of items', async () => {
+      const response = await plainClient.asset.getPublishedWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 3,
+        },
+      })
+
+      expect(response.items).toHaveLength(3)
+      expect(response.pages).toBeDefined()
+      expect((response as { total?: number }).total).toBeUndefined()
+
+      response.items.forEach((item) => {
+        expect(item.sys.type).toEqual('Asset')
+        expect(item.fields).toBeDefined()
+      })
+    })
+
+    test('supports forward pagination', async () => {
+      const firstPage = await plainClient.asset.getPublishedWithCursor({
+        environmentId: 'master',
+        query: { limit: 2 },
+      })
+      const secondPage = await plainClient.asset.getPublishedWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          pageNext: firstPage?.pages?.next,
+        },
+      })
+
+      expect(secondPage.items).toHaveLength(2)
+      expect(firstPage.items[0].sys.id).not.toEqual(secondPage.items[0].sys.id)
+    })
+
+    test('should support backward pagination', async () => {
+      const firstPage = await plainClient.asset.getPublishedWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          order: ['sys.createdAt'],
+        },
+      })
+      const secondPage = await plainClient.asset.getPublishedWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          order: ['sys.createdAt'],
+          pageNext: firstPage?.pages?.next,
+        },
+      })
+
+      const result = await plainClient.asset.getPublishedWithCursor({
+        environmentId: 'master',
+        query: {
+          limit: 2,
+          order: ['sys.createdAt'],
+          pagePrev: secondPage?.pages?.prev,
+        },
       })
 
       expect(result.items).toHaveLength(2)

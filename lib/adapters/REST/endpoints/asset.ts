@@ -8,12 +8,12 @@ import type {
   CreateReleaseAssetParams,
   CreateWithFilesReleaseAssetParams,
   CreateWithIdReleaseAssetParams,
-  CursorBasedParams,
   CursorPaginatedCollectionProp,
   GetReleaseAssetParams,
   GetSpaceEnvironmentParams,
   Link,
   QueryParams,
+  QueryWithCursorPaginationParams,
   UpdateReleaseAssetParams,
 } from '../../../common-types'
 import type {
@@ -66,6 +66,24 @@ export const getPublished: RestEndpoint<'Asset', 'getPublished'> = (
   )
 }
 
+export const getPublishedWithCursor: RestEndpoint<'Asset', 'getPublishedWithCursor'> = (
+  http: AxiosInstance,
+  params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams,
+  rawData?: unknown,
+  headers?: RawAxiosRequestHeaders,
+) => {
+  return raw
+    .get<CursorPaginatedCollectionProp<AssetProps>>(
+      http,
+      `/spaces/${params.spaceId}/environments/${params.environmentId}/public/assets`,
+      {
+        params: { ...normalizeSelect(params.query), cursor: true },
+        headers: headers ? { ...headers } : undefined,
+      },
+    )
+    .then(normalizeCursorPaginationResponse)
+}
+
 export const getMany: RestEndpoint<'Asset', 'getMany'> = (
   http: AxiosInstance,
   params: GetSpaceEnvironmentParams & QueryParams & { releaseId?: string },
@@ -88,7 +106,7 @@ export const getMany: RestEndpoint<'Asset', 'getMany'> = (
 
 export const getManyWithCursor: RestEndpoint<'Asset', 'getManyWithCursor'> = (
   http: AxiosInstance,
-  params: GetSpaceEnvironmentParams & CursorBasedParams & { releaseId?: string },
+  params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams & { releaseId?: string },
   rawData?: unknown,
   headers?: RawAxiosRequestHeaders,
 ) => {
@@ -101,7 +119,7 @@ export const getManyWithCursor: RestEndpoint<'Asset', 'getManyWithCursor'> = (
       http,
       `/spaces/${params.spaceId}/environments/${params.environmentId}/assets`,
       {
-        params: { cursor: true, ...(params.query ?? {}) },
+        params: { ...params.query, cursor: true },
         headers: headers ? { ...headers } : undefined,
       },
     )

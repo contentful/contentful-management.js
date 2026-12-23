@@ -7,7 +7,6 @@ import type {
   CollectionProp,
   CreateReleaseEntryParams,
   CreateWithIdReleaseEntryParams,
-  CursorBasedParams,
   CursorPaginatedCollectionProp,
   GetManyReleaseEntryParams,
   GetReleaseEntryParams,
@@ -16,6 +15,7 @@ import type {
   PatchReleaseEntryParams,
   QueryParams,
   UpdateReleaseEntryParams,
+  QueryWithCursorPaginationParams,
 } from '../../../common-types'
 import type { CreateEntryProps, EntryProps, EntryReferenceProps } from '../../../entities/entry'
 import type { RestEndpoint } from '../types'
@@ -62,6 +62,26 @@ export const getPublished: RestEndpoint<'Entry', 'getPublished'> = <
   )
 }
 
+export const getPublishedWithCursor: RestEndpoint<'Entry', 'getPublishedWithCursor'> = <
+  T extends KeyValueMap = KeyValueMap,
+>(
+  http: AxiosInstance,
+  params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams,
+  rawData?: unknown,
+  headers?: RawAxiosRequestHeaders,
+) => {
+  return raw
+    .get<CursorPaginatedCollectionProp<EntryProps<T>>>(
+      http,
+      `/spaces/${params.spaceId}/environments/${params.environmentId}/public/entries`,
+      {
+        params: { ...normalizeSelect(params.query), cursor: true },
+        headers: { ...headers },
+      },
+    )
+    .then(normalizeCursorPaginationResponse)
+}
+
 export const getMany: RestEndpoint<'Entry', 'getMany'> = <T extends KeyValueMap = KeyValueMap>(
   http: AxiosInstance,
   params: GetSpaceEnvironmentParams & QueryParams & { releaseId?: string },
@@ -86,7 +106,7 @@ export const getManyWithCursor: RestEndpoint<'Entry', 'getManyWithCursor'> = <
   T extends KeyValueMap = KeyValueMap,
 >(
   http: AxiosInstance,
-  params: GetSpaceEnvironmentParams & CursorBasedParams & { releaseId?: string },
+  params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams & { releaseId?: string },
   rawData?: unknown,
   headers?: RawAxiosRequestHeaders,
 ) => {
@@ -99,7 +119,7 @@ export const getManyWithCursor: RestEndpoint<'Entry', 'getManyWithCursor'> = <
       http,
       `/spaces/${params.spaceId}/environments/${params.environmentId}/entries`,
       {
-        params: { cursor: true, ...(params.query ?? {}) },
+        params: { ...params.query, cursor: true },
         headers: { ...headers },
       },
     )

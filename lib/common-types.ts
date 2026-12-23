@@ -668,22 +668,22 @@ interface CursorPaginationBase {
 
 // Interfaces for each “exclusive” shape
 interface CursorPaginationPageNext extends CursorPaginationBase {
-  pageNext: string
+  pageNext?: string
   pagePrev?: never
 }
 
 interface CursorPaginationPagePrev extends CursorPaginationBase {
   pageNext?: never
-  pagePrev: string
+  pagePrev?: string
 }
 
-interface CursorPaginationNone extends CursorPaginationBase {
-  pageNext?: never
-  pagePrev?: never
-}
+export type CursorPaginationParams = CursorPaginationPageNext | CursorPaginationPagePrev
 
-export type CursorPaginationParams =
-  CursorPaginationPageNext | CursorPaginationPagePrev | CursorPaginationNone
+export type QueryWithCursorPaginationParams = Omit<QueryParams, 'query'> & {
+  query?: Omit<NonNullable<QueryParams['query']>, 'skip'> & {
+    skip?: never
+  } & CursorPaginationParams
+}
 
 type StartOperator = 'gt' | 'gte'
 type EndOperator = 'lt' | 'lte'
@@ -1762,7 +1762,7 @@ export type MRActions = {
       return: CollectionProp<AssetProps>
     }
     getPublishedWithCursor: {
-      params: GetSpaceEnvironmentParams & CursorBasedParams
+      params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams
       headers?: RawAxiosRequestHeaders
       return: CursorPaginatedCollectionProp<AssetProps>
     }
@@ -1772,7 +1772,7 @@ export type MRActions = {
       return: CollectionProp<AssetProps>
     }
     getManyWithCursor: {
-      params: GetSpaceEnvironmentParams & CursorBasedParams & { releaseId?: string }
+      params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams & { releaseId?: string }
       headers?: RawAxiosRequestHeaders
       return: CursorPaginatedCollectionProp<AssetProps>
     }
@@ -2320,7 +2320,7 @@ export type MRActions = {
       return: CollectionProp<EntryProps<any>>
     }
     getPublishedWithCursor: {
-      params: GetSpaceEnvironmentParams & CursorBasedParams
+      params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams
       return: CursorPaginatedCollectionProp<EntryProps<any>>
     }
     getMany: {
@@ -2328,7 +2328,7 @@ export type MRActions = {
       return: CollectionProp<EntryProps<any>>
     }
     getManyWithCursor: {
-      params: GetSpaceEnvironmentParams & CursorBasedParams & { releaseId?: string }
+      params: GetSpaceEnvironmentParams & QueryWithCursorPaginationParams & { releaseId?: string }
       return: CursorPaginatedCollectionProp<EntryProps<any>>
     }
     get: {
