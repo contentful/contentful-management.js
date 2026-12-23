@@ -2,7 +2,6 @@ import { freezeSys, toPlainObject } from 'contentful-sdk-core'
 import { copy } from 'fast-copy'
 import type {
   CollectionProp,
-  CursorPaginatedCollectionProp,
   DefaultElements,
   EntryMetaSysProps,
   KeyValueMap,

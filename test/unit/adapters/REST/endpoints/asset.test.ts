@@ -367,4 +367,147 @@ describe('Rest Asset', { concurrent: true }, async () => {
       }),
     ).rejects.toThrow('getManyWithCursor is not supported for release-scoped assets')
   })
+
+  describe('getPublishedWithCursor', () => {
+    test('should call http client with expected params', async () => {
+      const { httpMock, adapterMock } = setup(Promise.resolve({}))
+
+      httpMock.get.mockReturnValue(
+        Promise.resolve({
+          data: {
+            sys: { type: 'Array' },
+            items: [],
+            pages: {},
+          },
+        }),
+      )
+
+      await adapterMock.makeRequest({
+        entityType: 'Asset',
+        action: 'getPublishedWithCursor',
+        userAgent: 'mocked',
+        params: {
+          spaceId: 'space123',
+          environmentId: 'master',
+          query: {
+            order: '-sys.updatedAt',
+            limit: 2,
+          },
+        },
+      })
+
+      expect(httpMock.get.mock.calls[0][0]).to.eql(
+        '/spaces/space123/environments/master/public/assets',
+      )
+      expect(httpMock.get.mock.calls[0][1].params).toEqual({
+        order: '-sys.updatedAt',
+        limit: 2,
+        cursor: true,
+      })
+    })
+
+    test('should return cursor paginated asset collection', async () => {
+      const { httpMock, adapterMock } = setup(Promise.resolve({}))
+      const pagePrev = 'page-prev-token'
+      const pageNext = 'page-next-token'
+      const cursorResponse = {
+        sys: { type: 'Array' },
+        items: [
+          { id: 'KJMyAFQcQwEuFCroceCYQ', type: 'Asset' },
+          { id: '4SKG43AdaDbcXi4rQdgFsu', type: 'Asset' },
+        ],
+        pages: {
+          prev: `/spaces/space123/environments/master/public/assets?pagePrev=${pagePrev}`,
+          next: `/spaces/space123/environments/master/public/assets?pageNext=${pageNext}`,
+        },
+      }
+
+      httpMock.get.mockReturnValue(Promise.resolve({ data: cursorResponse }))
+
+      const response = await adapterMock.makeRequest({
+        entityType: 'Asset',
+        action: 'getPublishedWithCursor',
+        userAgent: 'mocked',
+        params: {
+          spaceId: 'space123',
+          environmentId: 'master',
+          query: {},
+        },
+      })
+
+      expect(response).toEqual({
+        ...cursorResponse,
+        pages: {
+          prev: pagePrev,
+          next: pageNext,
+        },
+      })
+    })
+
+    test('should support forward pagination', async () => {
+      const { httpMock, adapterMock } = setup(Promise.resolve({}))
+      const pageNextToken = 'page-next'
+
+      httpMock.get.mockReturnValue(
+        Promise.resolve({
+          data: {
+            sys: { type: 'Array' },
+            items: [],
+            pages: {},
+          },
+        }),
+      )
+
+      await adapterMock.makeRequest({
+        entityType: 'Asset',
+        action: 'getPublishedWithCursor',
+        userAgent: 'mocked',
+        params: {
+          spaceId: 'space123',
+          environmentId: 'master',
+          query: {
+            pageNext: pageNextToken,
+          },
+        },
+      })
+
+      expect(httpMock.get.mock.calls[0][1].params).toEqual({
+        cursor: true,
+        pageNext: pageNextToken,
+      })
+    })
+
+    test('should support backward pagination', async () => {
+      const { httpMock, adapterMock } = setup(Promise.resolve({}))
+      const pagePrevToken = 'page-prev'
+
+      httpMock.get.mockReturnValue(
+        Promise.resolve({
+          data: {
+            sys: { type: 'Array' },
+            items: [],
+            pages: {},
+          },
+        }),
+      )
+
+      await adapterMock.makeRequest({
+        entityType: 'Asset',
+        action: 'getPublishedWithCursor',
+        userAgent: 'mocked',
+        params: {
+          spaceId: 'space123',
+          environmentId: 'master',
+          query: {
+            pagePrev: pagePrevToken,
+          },
+        },
+      })
+
+      expect(httpMock.get.mock.calls[0][1].params).toEqual({
+        cursor: true,
+        pagePrev: pagePrevToken,
+      })
+    })
+  })
 })

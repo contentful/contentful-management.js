@@ -856,6 +856,175 @@ describe('Entry Api', () => {
       expect(response.items[0].sys.publishedVersion).to.not.be.undefined
       expect(response.items[0].sys.publishedAt).to.not.be.undefined
     })
+
+    describe('#getManyWithCursor', () => {
+      test('should return a cursor paginated entry collection when no query is provided', async () => {
+        const response = await plainClient.entry.getManyWithCursor({ environmentId: 'master' })
+
+        expect(response.items).not.toHaveLength(0)
+        expect(response.pages).toBeDefined()
+        expect((response as { total?: number }).total).toBeUndefined()
+
+        response.items.forEach((item) => {
+          expect(item.sys.type).toEqual('Entry')
+          expect(item.fields).toBeDefined()
+        })
+      })
+
+      test('returns [limit] number of items', async () => {
+        const response = await plainClient.entry.getManyWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 3,
+          },
+        })
+
+        expect(response.items).toHaveLength(3)
+        expect(response.pages).toBeDefined()
+        expect((response as { total?: number }).total).toBeUndefined()
+
+        response.items.forEach((item) => {
+          expect(item.sys.type).toEqual('Entry')
+          expect(item.fields).toBeDefined()
+        })
+      })
+
+      test('supports forward pagination', async () => {
+        const firstPage = await plainClient.entry.getManyWithCursor({
+          environmentId: 'master',
+          query: { limit: 2 },
+        })
+        const secondPage = await plainClient.entry.getManyWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            pageNext: firstPage?.pages?.next,
+          },
+        })
+
+        expect(secondPage.items).toHaveLength(2)
+        expect(firstPage.items[0].sys.id).not.toEqual(secondPage.items[0].sys.id)
+      })
+
+      test('should support backward pagination', async () => {
+        const firstPage = await plainClient.entry.getManyWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            order: ['sys.createdAt'],
+          },
+        })
+        const secondPage = await plainClient.entry.getManyWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            order: ['sys.createdAt'],
+            pageNext: firstPage?.pages?.next,
+          },
+        })
+
+        const result = await plainClient.entry.getManyWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            order: ['sys.createdAt'],
+            pagePrev: secondPage?.pages?.prev,
+          },
+        })
+
+        expect(result.items).toHaveLength(2)
+
+        firstPage.items.forEach((item, index) => {
+          expect(item.sys.id).equal(result.items[index].sys.id)
+        })
+      })
+    })
+
+    describe('#getPublishedWithCursor', () => {
+      test('should return a cursor paginated published entry collection when no query is provided', async () => {
+        const response = await plainClient.entry.getPublishedWithCursor({ environmentId: 'master' })
+
+        expect(response.items).not.toHaveLength(0)
+        expect(response.pages).toBeDefined()
+        expect((response as { total?: number }).total).toBeUndefined()
+
+        response.items.forEach((item) => {
+          expect(item.sys.type).toEqual('Entry')
+          expect(item.fields).toBeDefined()
+          expect(item.sys.firstPublishedAt).to.not.be.undefined
+          expect(item.sys.publishedVersion).to.not.be.undefined
+          expect(item.sys.publishedAt).to.not.be.undefined
+        })
+      })
+
+      test('returns [limit] number of items', async () => {
+        const response = await plainClient.entry.getPublishedWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 3,
+          },
+        })
+
+        expect(response.items).toHaveLength(3)
+        expect(response.pages).toBeDefined()
+        expect((response as { total?: number }).total).toBeUndefined()
+
+        response.items.forEach((item) => {
+          expect(item.sys.type).toEqual('Entry')
+          expect(item.fields).toBeDefined()
+        })
+      })
+
+      test('supports forward pagination', async () => {
+        const firstPage = await plainClient.entry.getPublishedWithCursor({
+          environmentId: 'master',
+          query: { limit: 2 },
+        })
+        const secondPage = await plainClient.entry.getPublishedWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            pageNext: firstPage?.pages?.next,
+          },
+        })
+
+        expect(secondPage.items).toHaveLength(2)
+        expect(firstPage.items[0].sys.id).not.toEqual(secondPage.items[0].sys.id)
+      })
+
+      test('should support backward pagination', async () => {
+        const firstPage = await plainClient.entry.getPublishedWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            order: ['sys.createdAt'],
+          },
+        })
+        const secondPage = await plainClient.entry.getPublishedWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            order: ['sys.createdAt'],
+            pageNext: firstPage?.pages?.next,
+          },
+        })
+
+        const result = await plainClient.entry.getPublishedWithCursor({
+          environmentId: 'master',
+          query: {
+            limit: 2,
+            order: ['sys.createdAt'],
+            pagePrev: secondPage?.pages?.prev,
+          },
+        })
+
+        expect(result.items).toHaveLength(2)
+
+        firstPage.items.forEach((item, index) => {
+          expect(item.sys.id).equal(result.items[index].sys.id)
+        })
+      })
+    })
   })
 
   //test releasev2 entry logic

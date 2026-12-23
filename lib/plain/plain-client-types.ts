@@ -32,6 +32,7 @@ import type {
   ReleaseEnvironmentParams,
   UpdateReleaseAssetParams,
   UpdateReleaseEntryParams,
+  QueryWithCursorPaginationParams,
 } from '../common-types'
 import type {
   AccessTokenProps,
@@ -345,7 +346,7 @@ export type PlainClientAPI = {
       headers?: RawAxiosRequestHeaders,
     ): Promise<CollectionProp<EntryProps<T>>>
     getPublishedWithCursor<T extends KeyValueMap = KeyValueMap>(
-      params: OptionalDefaults<GetSpaceEnvironmentParams & CursorBasedParams>,
+      params: OptionalDefaults<GetSpaceEnvironmentParams & QueryWithCursorPaginationParams>,
       rawData?: unknown,
       headers?: RawAxiosRequestHeaders,
     ): Promise<CursorPaginatedCollectionProp<EntryProps<T>>>
@@ -356,7 +357,7 @@ export type PlainClientAPI = {
     ): Promise<CollectionProp<EntryProps<T>>>
     getManyWithCursor<T extends KeyValueMap = KeyValueMap>(
       params: OptionalDefaults<
-        GetSpaceEnvironmentParams & CursorBasedParams & { releaseId?: string }
+        GetSpaceEnvironmentParams & QueryWithCursorPaginationParams & { releaseId?: string }
       >,
       rawData?: unknown,
       headers?: RawAxiosRequestHeaders,
@@ -421,7 +422,7 @@ export type PlainClientAPI = {
       headers?: RawAxiosRequestHeaders,
     ): Promise<CollectionProp<AssetProps>>
     getPublishedWithCursor(
-      params: OptionalDefaults<GetSpaceEnvironmentParams & CursorBasedParams>,
+      params: OptionalDefaults<GetSpaceEnvironmentParams & QueryWithCursorPaginationParams>,
       rawData?: unknown,
       headers?: RawAxiosRequestHeaders,
     ): Promise<CursorPaginatedCollectionProp<AssetProps>>
@@ -432,7 +433,7 @@ export type PlainClientAPI = {
     ): Promise<CollectionProp<AssetProps>>
     getManyWithCursor(
       params: OptionalDefaults<
-        GetSpaceEnvironmentParams & CursorBasedParams & { releaseId?: string }
+        GetSpaceEnvironmentParams & QueryWithCursorPaginationParams & { releaseId?: string }
       >,
       rawData?: unknown,
       headers?: RawAxiosRequestHeaders,
