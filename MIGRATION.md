@@ -448,7 +448,7 @@ const client = createClient({
 
 #### Error: "Cannot find module 'contentful-management/dist/...'"
 
-**Cause:** Youre using deep imports to internal modules.
+**Cause:** You're using deep imports to internal modules.
 
 **Solution:** Import from the main `contentful-management` package instead. If you need access to a specific export that's not available, please [file an issue](https://github.com/contentful/contentful-management.js/issues).
 
